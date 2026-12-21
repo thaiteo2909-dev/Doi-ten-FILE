@@ -2,6 +2,9 @@
 for p in /opt/homebrew/bin /usr/local/bin; do PATH="$p:$PATH"; done
 D="$(cd "$(dirname "$0")" && pwd)"; . "$D/config.sh"
 LINK=$(head -1 "$D/link.txt")
+LOCK="/tmp/tai_$(echo "$LINK" | md5 -q 2>/dev/null || echo x)"
+mkdir "$LOCK" 2>/dev/null || { echo "!! Link này ĐANG được tải ở cửa sổ khác — không chạy trùng."; read -p "Nhấn Enter để đóng..."; exit 1; }
+trap 'rmdir "$LOCK"' EXIT
 DEST="$RAW/rclone"
 [ -d "$RAW" ] || { "$D/notify.sh" "❌ Không thấy thư mục đích (ổ chưa cắm?)"; exit 1; }
 mkdir -p "$DEST"
