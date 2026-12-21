@@ -21,7 +21,7 @@ Trả lời tiếng Việt. Làm gọn, tiết kiệm token, không hỏi lại,
 ## B. Giải nén + kiểm tra (khi người dùng nhắn "xong")
 4. Kiểm tra zip đã đủ dung lượng trong `rclone/` (device_bash ls).
 5. Chạy `4. Giai nen va kiem tra.command` qua Finder (chạy trên Mac ~60 MB/s; KHÔNG giải nén bằng device_bash — chỉ ~4 MB/s và tiến trình nền bị dừng). Script `giai_nen_kiem_tra.py`:
-   - lấy zip mới nhất; giải nén vào THƯ MỤC RIÊNG (zip có 1 thư mục bọc → dùng thư mục đó; không có → tạo thư mục tên zip); bỏ `__MACOSX`/`._*`; sửa tên tiếng Việt (cp437→UTF-8, NFC);
+   - lấy file nén mới nhất (.zip/.rar/.7z). .zip → `giai_nen_kiem_tra.py`; .rar/.7z → `giai_nen_rar.py` + `unar`/`lsar` (tự `brew install unar`; KHÔNG dùng 7zz của Homebrew — không đọc được RAR); giải nén vào THƯ MỤC RIÊNG (zip có 1 thư mục bọc → dùng thư mục đó; không có → tạo thư mục tên zip); bỏ `__MACOSX`/`._*`; sửa tên tiếng Việt (cp437→UTF-8, NFC);
    - CRC kiểm khi đọc, so tên + dung lượng + số file; ghi `ket_qua_kiem_tra_<zip>.json` trong FILE THỢ GỬI RAW; nhắn iMessage.
    - ~20 GB mất ~6 phút; chờ bằng `sleep` ≤175 s mỗi lần rồi đọc file json.
 6. Nếu chỉ báo "sai dung luong" (không lỗi CRC): đo lại dung lượng tất cả + tính lại CRC các file đó từ đĩa (từng gặp: đo lúc ổ còn ghi).
