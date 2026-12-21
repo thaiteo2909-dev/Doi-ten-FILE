@@ -25,7 +25,9 @@ for i in items:
     if os.path.getsize(out)!=i.file_size: res["bad"].append([rel,"sai dung luong"])
     else: res["ok"]+=1
 res["disk_files"]=sum(len([f for f in fs if not f.startswith('.')]) for p,_,fs in os.walk(out_dir) if '__MACOSX' not in p)
-json.dump(res,open(os.path.join(raw,"ket_qua_kiem_tra_"+stem+".json"),"w"),ensure_ascii=False)
+LOG="/Volumes/LV copfile/file claude/log LV MEDIA 2026/tai_file_tho_gui"
+os.makedirs(LOG,exist_ok=True)
+json.dump(res,open(os.path.join(LOG,"ket_qua_kiem_tra_"+stem+".json"),"w"),ensure_ascii=False)
 ok = not res["bad"] and res["ok"]==len(files)==res["disk_files"]
 print("KET QUA:", "DU" if ok else "LOI", res["ok"],"/",len(files),"file; tren dia:",res["disk_files"], "->", out_dir)
 for b in res["bad"][:20]: print("  ",b)

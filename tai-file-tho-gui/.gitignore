@@ -1,3 +1,6 @@
 scripts/config.sh
 scripts/link.txt
+scripts/bo_qua.txt
+scripts/giai_nen.txt
 __pycache__/
+*.jpg

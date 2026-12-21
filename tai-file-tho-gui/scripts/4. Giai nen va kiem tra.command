@@ -1,7 +1,8 @@
 #!/bin/bash
 for p in /opt/homebrew/bin /usr/local/bin; do PATH="$p:$PATH"; done
 D="$(cd "$(dirname "$0")" && pwd)"; . "$D/config.sh"
-F="$(ls -t "$RAW/rclone" | grep -iE '\.(zip|rar|7z)$' | head -1)"; Z="$RAW/rclone/$F"; N="$F"
+Z="$(find "$RAW/rclone" -maxdepth 2 -type f \( -iname "*.zip" -o -iname "*.rar" -o -iname "*.7z" \) -print0 | xargs -0 ls -t 2>/dev/null | head -1)"; [ -s "$D/giai_nen.txt" ] && Z="$(head -1 "$D/giai_nen.txt")"   # Claude ghi đường dẫn file cần giải nén khi có nhiều file
+F="$(basename "$Z")"; N="$F"
 echo ">> Giải nén + kiểm tra CRC: $Z"
 case "$F" in
   *.zip|*.ZIP) /usr/bin/python3 "$D/giai_nen_kiem_tra.py" "$RAW" "$Z"; RC=$? ;;
