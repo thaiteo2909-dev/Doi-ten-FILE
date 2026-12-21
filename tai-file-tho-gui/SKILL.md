@@ -18,7 +18,7 @@ Trả lời tiếng Việt. Làm gọn, tiết kiệm token, không hỏi lại,
 1. Ghi link vào `Tai Drive/link.txt` (device_bash). Link dạng `/drive/mobile/folders/ID` cũng được — nên ghi gọn `https://drive.google.com/drive/folders/ID`.
 2. Người dùng bảo "trừ file X" (vd MOV) → ghi mẫu vào `Tai Drive/bo_qua.txt` (mỗi dòng 1 mẫu, vd `*.mov`, không phân biệt hoa/thường). Chỉ áp cho link đó: sau khi rclone đã khởi động thì làm rỗng file (`: > bo_qua.txt`) — rclone đọc bộ lọc lúc bắt đầu. Nếu lỡ tải trước khi có lọc: dừng, xoá các file đó + `*.partial`, chạy lại.
 3. Chạy `3. Tai link (doc link.txt).command` qua Finder. Link thư mục → tải vào `FILE THỢ GỬI RAW/rclone/thu_muc_<8 ký tự ID>/` (nhiều link tải song song không lẫn nhau); link file → `rclone/`. Tự thử lại khi rớt mạng. Có thể chạy nhiều link cùng lúc (mỗi lần ghi link.txt rồi chạy; script đọc link lúc bắt đầu).
-4. Xem cửa sổ Terminal (computer_app_screenshot), báo tên file, dung lượng, thời gian dự kiến rồi DỪNG. Không ngồi kiểm tra — script nhắn iMessage "✅ Tải xong" / "❌ Tải LỖI". Người dùng hỏi tiến độ → chụp lại cửa sổ Terminal.
+4. Xem cửa sổ Terminal (computer_app_screenshot), báo tên file, dung lượng, thời gian dự kiến rồi DỪNG. Không ngồi kiểm tra — script nhắn iMessage "✅ Tải xong" / "❌ Tải LỖI". Người dùng hỏi tiến độ → chụp lại cửa sổ Terminal. Đã đủ 100% mà không có tin nhắn → xem Terminal: lỗi "failed to find object after copy" khiến rclone tự tải lại (lần 2/20) và không gửi tin. Nếu file đã đủ dung lượng (không còn .partial) → đóng cửa sổ đó (Chấm dứt) để nó không ghi đè, rồi giải nén bình thường (unar kiểm CRC).
 
 ## B. Giải nén + kiểm tra (khi người dùng nhắn "xong")
 5. Kiểm tra file nén đã đủ dung lượng (không còn `.partial`).
